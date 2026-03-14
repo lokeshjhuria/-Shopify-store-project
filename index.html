@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawLuxury - Premium Pet Accessories</title>
+    <meta name="description" content="Luxury pet accessories for your beloved companions. Shop our curated collection of premium pet essentials.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #E8F4F8;
+            --accent-color: #FF6B6B;
+            --neutral-color: #F8F9FA;
+            --text-dark: #2C3E50;
+            --text-muted: #6C757D;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FF5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1A252F;
+            transform: translateY(-2px);
+        }
+        
+        .announcement-bar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(255, 107, 107, 0.6)),
+                        url('https://images.unsplash.com/photo-1601758228041-3b885e035f79?w=1920&h=800&fit=crop');
+            background-size: cover;
+            background-position: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .collection-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 300px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .collection-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px;
+        }
+        
+        .usp-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .star-rating {
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+        
+        .sticky-add-to-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 16px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--secondary-color);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--primary-color);
+            margin: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 400px;
+            }
+            
+            .collection-card {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container mx-auto px-4">
+            <p>🎉 Free Shipping on Orders $50+ | Use Code WELCOME10 for 10% Off Your First Order</p>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="font-serif text-2xl font-bold text-primary">PawLuxury</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-accent transition">Home</a>
+                    <a href="#collections" class="text-gray-700 hover:text-accent transition">Collections</a>
+                    <a href="#products" class="text-gray-700 hover:text-accent transition">Shop All</a>
+                    <a href="#about" class="text-gray-700 hover:text-accent transition">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-accent transition">Contact</a>
+                </div>
+                
+                <!-- Right Side Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-accent transition">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="text-gray-700 hover:text-accent transition">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="text-gray-700 hover:text-accent transition relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="font-serif text-5xl md:text-6xl font-bold mb-6">Premium Pet Products for Your Beloved Companions</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Shop our curated collection of luxury pet essentials</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary text-lg px-8 py-4">Shop Now</button>
+                <button class="btn-secondary text-lg px-8 py-4">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Featured Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop" alt="Luxury Dog Beds">
+                    <div class="collection-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Luxury Dog Beds</h3>
+                        <p>Orthopedic comfort for your furry friend</p>
+                    </div>
+                </div>
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop" alt="Smart Pet Feeders">
+                    <div class="collection-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Smart Pet Feeders</h3>
+                        <p>Automated feeding for modern pet care</p>
+                    </div>
+                </div>
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1415369629372-26f2fe60c467?w=400&h=300&fit=crop" alt="Grooming Essentials">
+                    <div class="collection-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Grooming Essentials</h3>
+                        <p>Professional grooming tools for home use</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling Products -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Best Selling Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1552728089-57bdde3e0097?w=300&h=300&fit=crop" alt="Orthopedic Dog Bed" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm">Best Seller</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Luxury Orthopedic Dog Bed</h3>
+                        <div class="star-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 text-sm ml-2">(127)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Premium memory foam bed for joint support</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">$89.99</span>
+                                <span class="text-gray-500 line-through ml-2">$119.99</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=300&h=300&fit=crop" alt="Smart Pet Feeder" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">New</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Smart Automatic Pet Feeder</h3>
+                        <div class="star-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-600 text-sm ml-2">(89)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">App-controlled feeding with portion control</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">$149.99</span>
+                                <span class="text-gray-500 line-through ml-2">$189.99</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1596428669946-29e693c7a9a2?w=300&h=300&fit=crop" alt="Pet Grooming Kit" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Professional Pet Grooming Kit</h3>
+                        <div class="star-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="text-gray-600 text-sm ml-2">(64)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Complete grooming set with quiet clippers</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">$59.99</span>
+                                <span class="text-gray-500 line-through ml-2">$79.99</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300&h=300&fit=crop" alt="Pet Carrier" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm">Limited</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Airline Approved Pet Carrier</h3>
+                        <div class="star-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 text-sm ml-2">(93)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Comfortable travel carrier for pets up to 25lbs</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">$79.99</span>
+                                <span class="text-gray-500 line-through ml-2">$99.99</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP Section -->
+    <section class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="usp-icon mx-auto">
+                        <i class="fas fa-shipping-fast text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Free Shipping</h3>
+                    <p class="text-gray-600">On orders over $50</p>
+                </div>
+                <div class="text-center">
+                    <div class="usp-icon mx-auto">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">30-Day Guarantee</h3>
+                    <p class="text-gray-600">Hassle-free returns</p>
+                </div>
+                <div class="text-center">
+                    <div class="usp-icon mx-auto">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Premium Quality</h3>
+                    <p class="text-gray-600">Carefully selected products</p>
+                </div>
+                <div class="text-center">
+                    <div class="usp-icon mx-auto">
+                        <i class="fas fa-headset text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Always here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"My golden retriever loves his new orthopedic bed! The quality is amazing and the shipping was fast."</p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://picsum.photos/seed/customer1/50/50.jpg" alt="Customer" class="w-12 h-12 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-600">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The smart feeder has been a game-changer for my busy schedule. My cat is always fed on time!"</p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://picsum.photos/seed/customer2/50/50.jpg" alt="Customer" class="w-12 h-12 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold">Mike Chen</h4>
+                            <p class="text-sm text-gray-600">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Excellent customer service and high-quality products. My dog's grooming routine has never been better!"</p>
+                    <div class="flex items-center justify-center">
+                        <img src="https://picsum.photos/seed/customer3/50/50.jpg" alt="Customer" class="w-12 h-12 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold">Emily Davis</h4>
+                            <p class="text-sm text-gray-600">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-serif text-4xl font-bold mb-4">Get 10% Off Your First Order</h2>
+            <p class="text-xl mb-8 opacity-90">Exclusive offers, new product updates, and pet care tips</p>
+            <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-3 rounded-lg text-gray-800" required>
+                <button type="submit" class="btn-secondary bg-accent hover:bg-orange-500 px-8 py-3">Subscribe</button>
+            </form>
+            <p class="text-sm mt-4 opacity-75">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <h3 class="font-serif text-2xl font-bold mb-4">PawLuxury</h3>
+                    <p class="text-gray-400 mb-4">Premium pet accessories for your beloved companions. Quality, comfort, and style.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shop All</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Refund Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="mt-8 pt-8 border-t border-gray-800">
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <div class="trust-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure Checkout</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fab fa-cc-visa"></i>
+                        <span>Visa</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fab fa-cc-mastercard"></i>
+                        <span>Mastercard</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fab fa-cc-paypal"></i>
+                        <span>PayPal</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fab fa-apple-pay"></i>
+                        <span>Apple Pay</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center text-gray-400">
+                <p>&copy; 2024 PawLuxury. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Add to Cart (Mobile) -->
+    <div class="sticky-add-to-cart" id="stickyCart">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold">Product Name</h4>
+                    <p class="text-primary font-bold">$89.99</p>
+                </div>
+                <button class="btn-primary">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Sticky Add to Cart (show/hide based on scroll)
+            let lastScroll = 0;
+            const stickyCart = document.getElementById('stickyCart');
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 500 && window.innerWidth < 768) {
+                    stickyCart.style.display = 'block';
+                } else {
+                    stickyCart.style.display = 'none';
+                }
+                
+                lastScroll = currentScroll;
+            });
+
+            // Add to Cart functionality
+            document.querySelectorAll('.btn-primary').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.textContent.includes('Add to Cart')) {
+                        e.preventDefault();
+                        
+                        // Update cart count
+                        const cartCount = document.querySelector('.fa-shopping-cart').nextElementSibling;
+                        let count = parseInt(cartCount.textContent);
+                        cartCount.textContent = count + 1;
+                        
+                        // Show success message
+                        const originalText = this.textContent;
+                        this.textContent = 'Added!';
+                        this.style.backgroundColor = '#4CAF50';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.backgroundColor = '';
+                        }, 2000);
+                    }
+                });
+            });
+
+            // Newsletter form
+            document.querySelector('form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for subscribing! Check your email for your 10% discount code.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>

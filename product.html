@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Orthopedic Dog Bed - PawLuxury</title>
+    <meta name="description" content="Premium orthopedic dog bed with memory foam. Provides joint support and ultimate comfort for dogs of all sizes.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #E8F4F8;
+            --accent-color: #FF6B6B;
+            --neutral-color: #F8F9FA;
+            --text-dark: #2C3E50;
+            --text-muted: #6C757D;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FF5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1A252F;
+            transform: translateY(-2px);
+        }
+        
+        .thumbnail {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--accent-color);
+        }
+        
+        .star-rating {
+            color: #FFD700;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .quantity-selector button {
+            background: var(--secondary-color);
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .quantity-selector button:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .quantity-selector input {
+            border: none;
+            text-align: center;
+            width: 60px;
+            padding: 12px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-button {
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            border-bottom-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .sticky-add-to-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 16px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+        
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .sticky-add-to-cart {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-white text-center py-2 text-sm">
+        <p>🎉 Free Shipping on Orders $50+ | Use Code WELCOME10 for 10% Off Your First Order</p>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="font-serif text-2xl font-bold text-primary">PawLuxury</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-accent transition">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-accent transition">Shop</a>
+                    <a href="#" class="text-gray-700 hover:text-accent transition">About</a>
+                    <a href="#" class="text-gray-700 hover:text-accent transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-accent transition">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="text-gray-700 hover:text-accent transition">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="text-gray-700 hover:text-accent transition relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container mx-auto px-4 py-4">
+        <nav class="text-sm text-gray-600">
+            <a href="index.html" class="hover:text-accent">Home</a>
+            <span class="mx-2">/</span>
+            <a href="#" class="hover:text-accent">Shop</a>
+            <span class="mx-2">/</span>
+            <a href="#" class="hover:text-accent">Dog Beds</a>
+            <span class="mx-2">/</span>
+            <span class="text-gray-900">Luxury Orthopedic Dog Bed</span>
+        </nav>
+    </div>
+
+    <!-- Product Details -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Product Images -->
+            <div>
+                <div class="mb-4">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1552728089-57bdde3e0097?w=600&h=600&fit=crop" alt="Luxury Orthopedic Dog Bed" class="w-full rounded-lg shadow-lg">
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <img src="https://images.unsplash.com/photo-1552728089-57bdde3e0097?w=150&h=150&fit=crop" alt="View 1" class="thumbnail active rounded-lg" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=150&h=150&fit=crop" alt="View 2" class="thumbnail rounded-lg" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=150&h=150&fit=crop" alt="View 3" class="thumbnail rounded-lg" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1596428669946-29e693c7a9a2?w=150&h=150&fit=crop" alt="View 4" class="thumbnail rounded-lg" onclick="changeImage(this.src)">
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div>
+                <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4">Luxury Orthopedic Dog Bed</h1>
+                
+                <!-- Star Rating -->
+                <div class="flex items-center mb-4">
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="ml-2 text-gray-600">4.5 out of 5 (127 reviews)</span>
+                </div>
+
+                <!-- Price -->
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-bold text-primary">$89.99</span>
+                    <span class="ml-3 text-xl text-gray-500 line-through">$119.99</span>
+                    <span class="ml-3 bg-red-100 text-red-600 px-2 py-1 rounded text-sm font-semibold">Save $30</span>
+                </div>
+
+                <!-- Short Description -->
+                <p class="text-gray-600 mb-6">Give your furry friend the comfort they deserve with our Premium Orthopedic Dog Bed. Designed with high-density memory foam, this bed provides exceptional joint support for dogs of all ages.</p>
+
+                <!-- Size Selection -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-lg mb-3">Size</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="border-2 border-gray-300 rounded-lg py-3 px-4 hover:border-accent transition" onclick="selectSize(this, 'Small')">Small</button>
+                        <button class="border-2 border-accent bg-accent text-white rounded-lg py-3 px-4" onclick="selectSize(this, 'Medium')">Medium</button>
+                        <button class="border-2 border-gray-300 rounded-lg py-3 px-4 hover:border-accent transition" onclick="selectSize(this, 'Large')">Large</button>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Medium selected • 36" x 27" • Perfect for dogs 25-60 lbs</p>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-lg mb-3">Color</h3>
+                    <div class="flex gap-2">
+                        <button class="w-12 h-12 rounded-full border-2 border-gray-300 bg-gray-800" onclick="selectColor(this, 'Charcoal')"></button>
+                        <button class="w-12 h-12 rounded-full border-2 border-accent bg-blue-200" onclick="selectColor(this, 'Light Blue')"></button>
+                        <button class="w-12 h-12 rounded-full border-2 border-gray-300 bg-pink-200" onclick="selectColor(this, 'Rose')"></button>
+                        <button class="w-12 h-12 rounded-full border-2 border-gray-300 bg-green-200" onclick="selectColor(this, 'Sage')"></button>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Charcoal selected</p>
+                </div>
+
+                <!-- Quantity & Add to Cart -->
+                <div class="flex gap-4 mb-6">
+                    <div class="quantity-selector">
+                        <button onclick="changeQuantity(-1)">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                        <button onclick="changeQuantity(1)">+</button>
+                    </div>
+                    <button class="btn-primary flex-1" onclick="addToCart()">Add to Cart</button>
+                    <button class="btn-secondary flex-1 max-w-[200px]" onclick="buyNow()">Buy Now</button>
+                </div>
+
+                <!-- Trust Signals -->
+                <div class="border-t border-b py-4 mb-6">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-truck text-accent"></i>
+                            <span>Free Shipping over $50</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-undo text-accent"></i>
+                            <span>30-Day Returns</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-shield-alt text-accent"></i>
+                            <span>1-Year Warranty</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span>In Stock - Ships Today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Benefits -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-lg mb-3">Key Benefits</h3>
+                    <div class="space-y-2">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-bone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Joint Support</h4>
+                                <p class="text-sm text-gray-600">High-density memory foam relieves pressure points</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Waterproof Liner</h4>
+                                <p class="text-sm text-gray-600">Protects against accidents and spills</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-washing-machine"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Easy to Clean</h4>
+                                <p class="text-sm text-gray-600">Machine washable cover with zipper</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Proof -->
+                <div class="bg-secondary rounded-lg p-4">
+                    <p class="text-sm text-center mb-2">
+                        <i class="fas fa-fire text-orange-500"></i>
+                        <span class="font-semibold">20 people are viewing this product</span>
+                    </p>
+                    <p class="text-xs text-center text-gray-600">
+                        <i class="fas fa-box"></i>
+                        Only 5 left in stock - Order soon!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="mt-16">
+            <div class="border-b mb-6">
+                <div class="flex space-x-8">
+                    <button class="tab-button active pb-4 font-semibold" onclick="showTab('description')">Description</button>
+                    <button class="tab-button pb-4 font-semibold" onclick="showTab('specifications')">Specifications</button>
+                    <button class="tab-button pb-4 font-semibold" onclick="showTab('reviews')">Reviews (127)</button>
+                    <button class="tab-button pb-4 font-semibold" onclick="showTab('shipping')">Shipping & Returns</button>
+                </div>
+            </div>
+
+            <!-- Description Tab -->
+            <div id="description" class="tab-content active">
+                <div class="prose max-w-none">
+                    <h2 class="font-serif text-2xl font-bold mb-4">Premium Comfort for Your Beloved Pet</h2>
+                    <p class="mb-4">Give your furry friend the comfort they deserve with our Premium Orthopedic Dog Bed. Designed with high-density memory foam, this bed provides exceptional joint support for dogs of all ages, especially seniors and larger breeds.</p>
+                    
+                    <h3 class="text-xl font-bold mb-3">KEY BENEFITS:</h3>
+                    <ul class="list-disc pl-6 mb-4">
+                        <li>Relieves joint pain and pressure points</li>
+                        <li>Improves sleep quality and mobility</li>
+                        <li>Durable, chew-resistant materials</li>
+                        <li>Easy-to-clean, machine washable cover</li>
+                        <li>Non-slip bottom for safety</li>
+                        <li>Stylish design complements any home decor</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mb-3">PERFECT FOR:</h3>
+                    <ul class="list-disc pl-6 mb-4">
+                        <li>Senior dogs with arthritis</li>
+                        <li>Large breeds needing extra support</li>
+                        <li>Post-surgery recovery</li>
+                        <li>Dogs who love to stretch out</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mb-3">CARE INSTRUCTIONS:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Remove cover and machine wash in cold water</li>
+                        <li>Tumble dry on low heat or air dry</li>
+                        <li>Spot clean foam as needed</li>
+                        <li>Do not bleach or iron</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Specifications Tab -->
+            <div id="specifications" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-lg mb-4">Dimensions</h3>
+                        <table class="w-full">
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Small</td>
+                                <td class="py-2">24" x 18" x 4"</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Medium</td>
+                                <td class="py-2">36" x 27" x 5"</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Large</td>
+                                <td class="py-2">48" x 36" x 6"</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-4">Materials</h3>
+                        <table class="w-full">
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Cover</td>
+                                <td class="py-2">Soft, durable polyester</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Fill</td>
+                                <td class="py-2">High-density memory foam</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-semibold">Bottom</td>
+                                <td class="py-2">Non-slip rubber backing</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div id="reviews" class="tab-content">
+                <div class="mb-8">
+                    <div class="flex items-center mb-4">
+                        <div class="star-rating text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold">4.5</span>
+                        <span class="ml-2 text-gray-600">Based on 127 reviews</span>
+                    </div>
+                </div>
+
+                <!-- Sample Reviews -->
+                <div class="space-y-6">
+                    <div class="border-b pb-6">
+                        <div class="flex items-center mb-2">
+                            <img src="https://picsum.photos/seed/reviewer1/40/40.jpg" alt="Reviewer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-bold">Sarah Johnson</h4>
+                                <div class="star-rating text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <span class="ml-auto text-sm text-gray-600">2 days ago</span>
+                        </div>
+                        <p class="text-gray-700">My golden retriever loves his new bed! The quality is amazing and he seems much more comfortable. Worth every penny!</p>
+                    </div>
+
+                    <div class="border-b pb-6">
+                        <div class="flex items-center mb-2">
+                            <img src="https://picsum.photos/seed/reviewer2/40/40.jpg" alt="Reviewer" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-bold">Mike Chen</h4>
+                                <div class="star-rating text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <span class="ml-auto text-sm text-gray-600">1 week ago</span>
+                        </div>
+                        <p class="text-gray-700">Great bed for my senior dog. The orthopedic support really seems to help with his arthritis. Easy to clean too!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Tab -->
+            <div id="shipping" class="tab-content">
+                <div class="prose max-w-none">
+                    <h3 class="text-xl font-bold mb-4">Shipping Information</h3>
+                    <ul class="list-disc pl-6 mb-6">
+                        <li>Free standard shipping on orders over $50</li>
+                        <li>Standard shipping: 5-7 business days</li>
+                        <li>Express shipping: 2-3 business days</li>
+                        <li>Orders ship within 1-2 business days</li>
+                        <li>Tracking information provided via email</li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mb-4">Return Policy</h3>
+                    <ul class="list-disc pl-6">
+                        <li>30-day hassle-free return policy</li>
+                        <li>Items must be unused and in original packaging</li>
+                        <li>Customer responsible for return shipping</li>
+                        <li>Refunds processed within 5-7 business days</li>
+                        <li>Exchanges available for different sizes/colors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-16">
+            <h2 class="font-serif text-3xl font-bold text-center mb-12">You Might Also Like</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=300&h=200&fit=crop" alt="Related Product" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Smart Pet Feeder</h3>
+                        <p class="text-gray-600 mb-4">App-controlled feeding system</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$149.99</span>
+                            <button class="btn-primary px-4 py-2 text-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1596428669946-29e693c7a9a2?w=300&h=200&fit=crop" alt="Related Product" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Grooming Kit</h3>
+                        <p class="text-gray-600 mb-4">Professional pet grooming tools</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$59.99</span>
+                            <button class="btn-primary px-4 py-2 text-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300&h=200&fit=crop" alt="Related Product" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Pet Carrier</h3>
+                        <p class="text-gray-600 mb-4">Airline approved travel carrier</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$79.99</span>
+                            <button class="btn-primary px-4 py-2 text-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sticky Add to Cart (Mobile) -->
+    <div class="sticky-add-to-cart">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold">Luxury Orthopedic Dog Bed</h4>
+                    <p class="text-primary font-bold">$89.99</p>
+                </div>
+                <button class="btn-primary max-w-[200px]" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold mb-4">PawLuxury</h3>
+                    <p class="text-gray-400">Premium pet accessories for your beloved companions.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shop All</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image Gallery
+        function changeImage(src) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = src.replace('150x150', '600x600');
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Size Selection
+        let selectedSize = 'Medium';
+        function selectSize(button, size) {
+            document.querySelectorAll('.border-accent').forEach(btn => {
+                if (btn.textContent.includes('Small') || btn.textContent.includes('Medium') || btn.textContent.includes('Large')) {
+                    btn.classList.remove('border-accent', 'bg-accent', 'text-white');
+                    btn.classList.add('border-gray-300');
+                }
+            });
+            button.classList.remove('border-gray-300');
+            button.classList.add('border-accent', 'bg-accent', 'text-white');
+            selectedSize = size;
+        }
+
+        // Color Selection
+        let selectedColor = 'Charcoal';
+        function selectColor(button, color) {
+            document.querySelectorAll('.border-accent').forEach(btn => {
+                if (btn.style.backgroundColor) {
+                    btn.classList.remove('border-accent');
+                    btn.classList.add('border-gray-300');
+                }
+            });
+            button.classList.remove('border-gray-300');
+            button.classList.add('border-accent');
+            selectedColor = color;
+        }
+
+        // Quantity Selector
+        function changeQuantity(change) {
+            const input = document.getElementById('quantity');
+            const newValue = parseInt(input.value) + change;
+            if (newValue >= 1 && newValue <= 10) {
+                input.value = newValue;
+            }
+        }
+
+        // Tab Functionality
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Add to Cart
+        function addToCart() {
+            const quantity = document.getElementById('quantity').value;
+            const cartCount = document.querySelector('.fa-shopping-cart').nextElementSibling;
+            let count = parseInt(cartCount.textContent);
+            cartCount.textContent = count + parseInt(quantity);
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = `Added ${quantity} to Cart!`;
+            button.style.backgroundColor = '#4CAF50';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.backgroundColor = '';
+            }, 2000);
+        }
+
+        // Buy Now
+        function buyNow() {
+            addToCart();
+            // Redirect to checkout (in real implementation)
+            alert('Redirecting to checkout...');
+        }
+    </script>
+</body>
+</html>

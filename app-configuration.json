@@ -1,0 +1,478 @@
+{
+  "shopify_apps": {
+    "judge_me_reviews": {
+      "app_id": "judge_me_reviews",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "widget_settings": {
+          "theme": "light",
+          "primary_color": "#FF6B6B",
+          "font_family": "Lato",
+          "border_radius": "8px",
+          "enable_photos": true,
+          "enable_videos": false,
+          "enable_qa": true,
+          "auto_publish": true,
+          "show_verified_badge": true
+        },
+        "email_settings": {
+          "enable_auto_emails": true,
+          "send_after_days": 7,
+          "email_template": "default",
+          "custom_subject": "How's your new PawLuxury product?",
+          "include_photos": true
+        },
+        "display_settings": {
+          "show_on_product_pages": true,
+          "show_on_collection_pages": false,
+          "show_star_ratings": true,
+          "show_review_count": true,
+          "review_sorting": "newest_first",
+          "reviews_per_page": 10
+        },
+        "rich_snippets": {
+          "enable_structured_data": true,
+          "include_aggregate_rating": true,
+          "include_reviews": true,
+          "include_price": true
+        }
+      }
+    },
+    "shopify_search_discovery": {
+      "app_id": "search_discovery",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "search_settings": {
+          "enable_smart_search": true,
+          "enable_synonyms": true,
+          "enable_spell_check": true,
+          "enable_popular_searches": true,
+          "enable_search_analytics": true,
+          "min_characters": 2,
+          "max_results": 50
+        },
+        "filter_settings": {
+          "enable_faceted_search": true,
+          "filter_options": [
+            {
+              "name": "Size",
+              "type": "variant_option",
+              "option_name": "Size"
+            },
+            {
+              "name": "Color",
+              "type": "variant_option",
+              "option_name": "Color"
+            },
+            {
+              "name": "Price",
+              "type": "price_range",
+              "min_price": 0,
+              "max_price": 500,
+              "step": 10
+            },
+            {
+              "name": "Product Type",
+              "type": "product_type"
+            },
+            {
+              "name": "Brand",
+              "type": "vendor"
+            },
+            {
+              "name": "Tags",
+              "type": "tag",
+              "popular_tags": ["best-seller", "new", "sale", "limited"]
+            }
+          ],
+          "filter_layout": "sidebar",
+          "enable_multi_select": true
+        },
+        "recommendation_settings": {
+          "enable_product_recommendations": true,
+          "recommendation_types": [
+            "related_products",
+            "complementary_products",
+            "trending_products",
+            "recently_viewed"
+          ],
+          "max_recommendations": 8,
+          "algorithm": "collaborative_filtering"
+        }
+      }
+    },
+    "shopify_bundles": {
+      "app_id": "bundles",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "bundle_settings": {
+          "enable_product_bundles": true,
+          "enable_fixed_price_bundles": true,
+          "enable_percentage_discount_bundles": true,
+          "default_discount_type": "percentage",
+          "default_discount_value": 15,
+          "enable_inventory_sync": true,
+          "enable_bundle_analytics": true
+        },
+        "display_settings": {
+          "show_bundle_savings": true,
+          "show_individual_prices": true,
+          "show_bundle_price": true,
+          "bundle_badge_text": "Bundle & Save",
+          "bundle_page_layout": "grid"
+        },
+        "inventory_settings": {
+          "sync_method": "real_time",
+          "out_of_stock_handling": "hide_bundle",
+          "low_stock_threshold": 5,
+          "enable_backorders": false
+        }
+      }
+    },
+    "shopify_marketplace_connect": {
+      "app_id": "marketplace_connect",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "marketplace_settings": {
+          "enable_amazon": false,
+          "enable_ebay": false,
+          "enable_etsy": false,
+          "enable_walmart": false,
+          "future_marketplaces": ["amazon", "etsy"]
+        },
+        "sync_settings": {
+          "enable_product_sync": true,
+          "enable_inventory_sync": true,
+          "enable_order_sync": true,
+          "sync_frequency": "hourly",
+          "sync_method": "automatic"
+        },
+        "listing_settings": {
+          "auto_generate_titles": true,
+          "auto_generate_descriptions": true,
+          "include_variants": true,
+          "pricing_strategy": "marketplace_optimized"
+        }
+      }
+    },
+    "shopify_subscriptions": {
+      "app_id": "subscriptions",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "subscription_settings": {
+          "enable_subscriptions": true,
+          "enable_subscription_only_products": false,
+          "enable_one_time_purchase": true,
+          "default_subscription_discount": 10,
+          "allow_customer_cancellation": true,
+          "require_payment_method": true
+        },
+        "billing_settings": {
+          "billing_cycles": ["monthly", "quarterly", "semi_annual", "annual"],
+          "default_cycle": "monthly",
+          "prorate_first_cycle": true,
+          "retry_failed_payments": true,
+          "max_retry_attempts": 3
+        },
+        "customer_portal": {
+          "enable_customer_portal": true,
+          "allow_subscription_modification": true,
+          "allow_skip_delivery": true,
+          "allow_change_frequency": true,
+          "portal_customization": {
+            "primary_color": "#FF6B6B",
+            "font_family": "Lato"
+          }
+        },
+        "dunning_settings": {
+          "enable_dunning_management": true,
+          "dunning_emails": [
+            {
+              "day": 3,
+              "template": "payment_failed_grace_period"
+            },
+            {
+              "day": 7,
+              "template": "payment_failed_final_notice"
+            }
+          ],
+          "auto_cancel_after_days": 14
+        }
+      }
+    },
+    "labeler_product_labels": {
+      "app_id": "labeler",
+      "enabled": true,
+      "plan": "free",
+      "configuration": {
+        "label_settings": {
+          "enable_product_labels": true,
+          "enable_collection_labels": false,
+          "label_animation": "fade_in",
+          "label_positioning": "corners"
+        },
+        "labels": [
+          {
+            "name": "New Arrival",
+            "type": "automatic",
+            "conditions": {
+              "created_days_ago": {
+                "operator": "less_than",
+                "value": 30
+              }
+            },
+            "appearance": {
+              "text": "New",
+              "background_color": "#4CAF50",
+              "text_color": "#FFFFFF",
+              "font_size": "12px",
+              "font_weight": "bold",
+              "border_radius": "4px",
+              "position": "top_left",
+              "animation": "pulse"
+            },
+            "display_rules": {
+              "product_types": ["all"],
+              "collections": ["all"],
+              "show_on_product_page": true,
+              "show_on_collection_page": true
+            }
+          },
+          {
+            "name": "Sale",
+            "type": "automatic",
+            "conditions": {
+              "compare_at_price": {
+                "operator": "greater_than",
+                "value": "price"
+              }
+            },
+            "appearance": {
+              "text": "Sale",
+              "background_color": "#FF5722",
+              "text_color": "#FFFFFF",
+              "font_size": "12px",
+              "font_weight": "bold",
+              "border_radius": "4px",
+              "position": "top_right",
+              "animation": "shake"
+            },
+            "display_rules": {
+              "product_types": ["all"],
+              "collections": ["all"],
+              "show_on_product_page": true,
+              "show_on_collection_page": true
+            }
+          },
+          {
+            "name": "Low Stock",
+            "type": "automatic",
+            "conditions": {
+              "inventory_quantity": {
+                "operator": "less_than",
+                "value": 5
+              },
+              "inventory_policy": {
+                "operator": "equals",
+                "value": "deny"
+              }
+            },
+            "appearance": {
+              "text": "Only {count} left!",
+              "background_color": "#FF9800",
+              "text_color": "#FFFFFF",
+              "font_size": "11px",
+              "font_weight": "bold",
+              "border_radius": "4px",
+              "position": "bottom_left",
+              "animation": "blink"
+            },
+            "display_rules": {
+              "product_types": ["all"],
+              "collections": ["all"],
+              "show_on_product_page": true,
+              "show_on_collection_page": false
+            }
+          },
+          {
+            "name": "Best Seller",
+            "type": "tag_based",
+            "conditions": {
+              "tags": {
+                "operator": "contains",
+                "value": "best-seller"
+              }
+            },
+            "appearance": {
+              "text": "Best Seller",
+              "background_color": "#2196F3",
+              "text_color": "#FFFFFF",
+              "font_size": "11px",
+              "font_weight": "bold",
+              "border_radius": "4px",
+              "position": "bottom_right",
+              "animation": "glow"
+            },
+            "display_rules": {
+              "product_types": ["all"],
+              "collections": ["all"],
+              "show_on_product_page": true,
+              "show_on_collection_page": true
+            }
+          },
+          {
+            "name": "Limited Edition",
+            "type": "tag_based",
+            "conditions": {
+              "tags": {
+                "operator": "contains",
+                "value": "limited"
+              }
+            },
+            "appearance": {
+              "text": "Limited",
+              "background_color": "#9C27B0",
+              "text_color": "#FFFFFF",
+              "font_size": "11px",
+              "font_weight": "bold",
+              "border_radius": "4px",
+              "position": "top_center",
+              "animation": "pulse"
+            },
+            "display_rules": {
+              "product_types": ["all"],
+              "collections": ["all"],
+              "show_on_product_page": true,
+              "show_on_collection_page": true
+            }
+          }
+        ],
+        "mobile_settings": {
+          "enable_mobile_labels": true,
+          "mobile_font_size": "10px",
+          "mobile_position_adjustment": true
+        }
+      }
+    }
+  },
+  "conversion_optimization": {
+    "sticky_add_to_cart": {
+      "enabled": true,
+      "settings": {
+        "show_on_scroll": true,
+        "scroll_threshold": 300,
+        "show_on_mobile_only": true,
+        "background_color": "#FFFFFF",
+        "button_color": "#FF6B6B",
+        "button_text": "Add to Cart",
+        "show_price": true,
+        "show_variant": true
+      }
+    },
+    "announcement_bar": {
+      "enabled": true,
+      "settings": {
+        "messages": [
+          {
+            "text": "🎉 Free Shipping on Orders $50+",
+            "link": "/collections/all",
+            "background_color": "#2C3E50",
+            "text_color": "#FFFFFF"
+          },
+          {
+            "text": "Use Code WELCOME10 for 10% Off Your First Order",
+            "link": "/discount/WELCOME10",
+            "background_color": "#FF6B6B",
+            "text_color": "#FFFFFF"
+          },
+          {
+            "text": "30-Day Money Back Guarantee",
+            "link": "/pages/shipping-returns",
+            "background_color": "#4CAF50",
+            "text_color": "#FFFFFF"
+          }
+        ],
+        "rotation_interval": 5000,
+        "show_close_button": true,
+        "sticky": true
+      }
+    },
+    "email_capture": {
+      "enabled": true,
+      "settings": {
+        "popup_trigger": "exit_intent",
+        "delay_seconds": 30,
+        "show_once_per_session": true,
+        "offer_text": "Get 10% Off Your First Order",
+        "subtext": "Exclusive offers, new product updates, and pet care tips",
+        "background_color": "#2C3E50",
+        "button_color": "#FF6B6B",
+        "require_consent": true,
+        "privacy_text": "We respect your privacy. Unsubscribe at any time."
+      }
+    },
+    "trust_badges": {
+      "enabled": true,
+      "settings": {
+        "badges": [
+          {
+            "type": "security",
+            "icon": "fa-shield-alt",
+            "text": "Secure Checkout",
+            "color": "#4CAF50"
+          },
+          {
+            "type": "shipping",
+            "icon": "fa-truck",
+            "text": "Free Shipping $50+",
+            "color": "#2196F3"
+          },
+          {
+            "type": "returns",
+            "icon": "fa-undo",
+            "text": "30-Day Returns",
+            "color": "#FF9800"
+          },
+          {
+            "type": "support",
+            "icon": "fa-headset",
+            "text": "24/7 Support",
+            "color": "#9C27B0"
+          }
+        ],
+        "display_locations": ["product_page", "cart_page", "footer"],
+        "layout": "horizontal",
+        "show_icons": true
+      }
+    }
+  },
+  "ai_optimization": {
+    "shopify_sidekick": {
+      "enabled": true,
+      "settings": {
+        "enable_layout_suggestions": true,
+        "enable_copy_optimization": true,
+        "enable_seo_improvements": true,
+        "enable_navigation_optimization": true,
+        "auto_apply_suggestions": false,
+        "review_before_apply": true
+      }
+    },
+    "content_generation": {
+      "enabled": true,
+      "settings": {
+        "auto_generate_descriptions": false,
+        "auto_generate_meta_tags": false,
+        "auto_generate_blog_posts": false,
+        "brand_voice": "premium_caring",
+        "tone": "professional",
+        "target_audience": "pet_owners"
+      }
+    }
+  }
+}
